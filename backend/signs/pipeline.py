@@ -25,11 +25,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_DIR = Path(os.environ.get("SIGN_MODEL_DIR", BASE_DIR / "model"))
 
 # Same values as the notebook
-MIN_SIZE = 20          # smallest box side (pixels) the detector accepts
-MAX_SIZE = 500         # largest box side
-PAD = 0.1              # extra margin around a detected box
-# The notebook's thresholds were tuned on 1920x1080 photos, so every upload
-# is scaled so its long side is this long before detection.
+MIN_SIZE = 20
+MAX_SIZE = 500
+PAD = 0.1
+MIN_CONFIDENCE = 0.8
 TARGET_LONG_SIDE = 1920
 
 _lock = threading.Lock()
@@ -253,7 +252,11 @@ def recognize_image(img, annotate=False):
         if crop.size == 0:
             continue
         res = recognize_crop(crop)
-        if res["label"] == "unknown" or res["label"] not in classes:
+        if (
+            res["label"] == "unknown"
+            or res["label"] not in classes
+            or res["confidence"] < MIN_CONFIDENCE
+        ):
             rejected += 1
             continue
         info = classes[res["label"]]
