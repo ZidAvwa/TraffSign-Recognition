@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../shared/widgets/round_icon_button.dart';
 import '../../../shared/widgets/sign_shape_icon.dart';
 import '../../../shared/widgets/soft_card.dart';
+import '../../result/data/sign_catalog.dart';
 import '../models/history_item.dart';
 
 class HistoryItemCard extends StatelessWidget {
@@ -13,6 +14,7 @@ class HistoryItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final info = SignCatalog.of(item.classId);
     return SoftCard(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       child: Row(
@@ -25,7 +27,12 @@ class HistoryItemCard extends StatelessWidget {
               color: item.category.tint,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: SignShapeIcon(shape: item.shape, size: 30, label: item.label),
+            child: SignShapeIcon(
+              shape: info.shape,
+              size: 30,
+              color: info.stroke,
+              pointDown: info.pointDown,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/widgets/round_icon_button.dart';
 import '../../shared/widgets/screen_header.dart';
-import 'data/mock_history_items.dart';
+import 'data/history_store.dart';
 import 'models/history_item.dart';
 import 'widgets/history_filter_chips.dart';
 import 'widgets/history_item_card.dart';
@@ -18,10 +18,10 @@ class HistoryScreen extends StatefulWidget {
 class _HistoryScreenState extends State<HistoryScreen> {
   SignCategory? _filter;
 
-  List<Widget> _buildRows() {
+  List<Widget> _buildRows(List<HistoryItem> all) {
     final items = _filter == null
-        ? mockHistoryItems
-        : mockHistoryItems.where((item) => item.category == _filter).toList();
+        ? all
+        : all.where((item) => item.category == _filter).toList();
 
     final rows = <Widget>[];
     String? currentDay;
@@ -52,12 +52,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
     if (rows.isEmpty) {
       rows.add(
-        const Padding(
-          padding: EdgeInsets.only(top: 32),
+        Padding(
+          padding: const EdgeInsets.only(top: 32),
           child: Center(
             child: Text(
-              'No signs in this category yet',
-              style: TextStyle(fontSize: 14, color: AppColors.muted),
+              all.isEmpty
+                  ? 'No signs saved yet'
+                  : 'No signs in this category yet',
+              style: const TextStyle(fontSize: 14, color: AppColors.muted),
             ),
           ),
         ),
@@ -88,9 +90,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
             onChanged: (value) => setState(() => _filter = value),
           ),
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-              children: _buildRows(),
+            child: ListenableBuilder(
+              listenable: HistoryStore.instance,
+              builder: (context, _) => ListView(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                children: _buildRows(HistoryStore.instance.items),
+              ),
             ),
           ),
         ],
