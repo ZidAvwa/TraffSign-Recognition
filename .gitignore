@@ -46,3 +46,15 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# backend / ML
+backend/db.sqlite3
+__pycache__/
+*.pyc
+.venv/
+JPEGImages/
+crops/
+haar/
+dfg/
+*.zip
+*.rar

@@ -1,0 +1,10 @@
+{
+  "II-2":     {"name": "Stop", "category": "Priority", "color": "red", "shape": "octagon", "action": "Come to a full stop and give way"},
+  "II-1":     {"name": "Give way", "category": "Priority", "color": "red", "shape": "triangle_down", "action": "Slow down and give way to other traffic"},
+  "II-4":     {"name": "No entry", "category": "Prohibition", "color": "red", "shape": "circle", "action": "Do not enter this road"},
+  "II-30-50": {"name": "Speed limit 50", "category": "Prohibition", "color": "red", "shape": "circle", "action": "Do not exceed 50 km/h"},
+  "II-30-30": {"name": "Speed limit 30", "category": "Prohibition", "color": "red", "shape": "circle", "action": "Do not exceed 30 km/h"},
+  "II-45":    {"name": "Proceed straight", "category": "Mandatory", "color": "blue", "shape": "circle", "action": "Continue straight ahead"},
+  "II-45.2":  {"name": "Turn right", "category": "Mandatory", "color": "blue", "shape": "circle", "action": "Turn right"},
+  "I-1":      {"name": "Railway crossing (single track)", "category": "Warning", "color": "red", "shape": "triangle_up", "action": "Slow down and watch for trains"}
+}
