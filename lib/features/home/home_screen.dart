@@ -19,8 +19,9 @@ class HomeScreen extends StatelessWidget {
     try {
       final photo = await _picker.pickImage(
         source: source,
-        maxWidth: 1600,
-        imageQuality: 90,
+        maxWidth: 1920,
+        maxHeight: 1920,
+        imageQuality: 85,
       );
       if (photo == null) return;
 

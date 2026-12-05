@@ -10,28 +10,50 @@ class SignShapeIcon extends StatelessWidget {
     required this.shape,
     required this.size,
     this.label,
+    this.color,
+    this.pointDown = false,
   });
 
   final SignShape shape;
   final double size;
   final String? label;
 
+  /// Border color. Defaults to the usual color of the shape.
+  final Color? color;
+
+  /// Only for [SignShape.triangle]: the "give way" sign points down.
+  final bool pointDown;
+
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
       size: Size.square(size),
-      painter: _SignPainter(shape: shape, label: label),
+      painter: _SignPainter(
+        shape: shape,
+        label: label,
+        color: color,
+        pointDown: pointDown,
+      ),
     );
   }
 }
 
 class _SignPainter extends CustomPainter {
-  const _SignPainter({required this.shape, this.label});
+  const _SignPainter({
+    required this.shape,
+    this.label,
+    this.color,
+    this.pointDown = false,
+  });
 
   final SignShape shape;
   final String? label;
+  final Color? color;
+  final bool pointDown;
 
-  Color get _stroke => switch (shape) {
+  Color get _stroke =>
+      color ??
+      switch (shape) {
         SignShape.circle || SignShape.octagon => AppColors.coral,
         SignShape.triangle => AppColors.amber,
         SignShape.square => AppColors.signBlue,
@@ -65,7 +87,9 @@ class _SignPainter extends CustomPainter {
         canvas.drawCircle(center, radius, line);
       case SignShape.triangle:
         final path = _polygon(
-          const [Offset(0.5, 0.13), Offset(0.9, 0.83), Offset(0.1, 0.83)],
+          pointDown
+              ? const [Offset(0.5, 0.87), Offset(0.9, 0.17), Offset(0.1, 0.17)]
+              : const [Offset(0.5, 0.13), Offset(0.9, 0.83), Offset(0.1, 0.83)],
           w,
         );
         canvas.drawPath(path, fill);
@@ -116,5 +140,8 @@ class _SignPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _SignPainter old) =>
-      old.shape != shape || old.label != label;
+      old.shape != shape ||
+      old.label != label ||
+      old.color != color ||
+      old.pointDown != pointDown;
 }
